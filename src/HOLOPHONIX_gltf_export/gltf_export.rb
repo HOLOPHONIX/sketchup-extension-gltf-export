@@ -47,7 +47,6 @@ module HOLOPHONIX
 		# add item if menu is not already loaded
 		unless file_loaded?(__FILE__)
 			main_menu = UI.menu("Plugins").add_submenu(TRANSLATE['menuMain'])
-			main_menu.add_item(TRANSLATE['menuGltf']) { GltfExport.new.export(false,false,"") }
 			main_menu.add_item(TRANSLATE['menuGlb']) { GltfExport.new.export(true,false,"") }
 			#main_menu.add_item(TRANSLATE['menuGlb']) { GltfExport.new.exportRecursive("C:\\sketchupStuff") }
 			#main_menu.add_item("glTF /w matrix") { GltfExport.new.exportWithMatrix(false,false,"") }

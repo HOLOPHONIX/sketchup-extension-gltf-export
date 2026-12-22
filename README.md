@@ -1,8 +1,8 @@
 # GLB Export for HOLOPHONIX (SketchUp extension)
 
-A lightweight SketchUp extension that exports models to glTF 2.0 (`.glb` / `.gltf`) for use with HOLOPHONIX spatial audio systems.
+A lightweight SketchUp extension that exports models to glTF 2.0 (`.glb`) for use with HOLOPHONIX spatial audio systems.
 
-**Version 3.1.0** — pure Ruby, no external dependencies, ready for Trimble extension signing.
+**Version 3.1.2** — pure Ruby, no external dependencies, ready for Trimble extension signing.
 
 ## Overview
 
@@ -10,7 +10,7 @@ GLB Export for HOLOPHONIX bridges SketchUp's 3D modeling capabilities and HOLOPH
 
 ## Features
 
-- Export SketchUp models to binary glTF 2.0 (`.glb`) or embedded glTF 2.0 (`.gltf`)
+- Export SketchUp models to binary glTF 2.0 (`.glb`)
 - Preserves geometry, scene hierarchy, and cameras
 - Preserves material colors: base color, metallic/roughness, emissive, transparency, double-sided
 - Skips hidden entities and entities on hidden layers
@@ -55,9 +55,7 @@ Restart SketchUp after installing.
 
 1. In SketchUp, open `Extensions → GLB Export for HOLOPHONIX`.
 
-1. Choose an export format:
-   - `Export Binary glTF 2.0 (.glb)` — single self-contained binary file (recommended for HOLOPHONIX)
-   - `Export Embedded glTF 2.0 (.gltf)` — JSON with embedded buffers
+1. Choose `Export Binary glTF 2.0 (.glb)`.
 
 1. Choose a destination file. The dialog defaults to the model's own folder and name.
 

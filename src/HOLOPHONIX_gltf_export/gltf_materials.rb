@@ -84,22 +84,16 @@ module HOLOPHONIX
 					# metallic=0.1
 					# doubleSided=1.0
 					# 0123456789012345678901234
-					begin
-						if name.include? 'metallic='
-							i = name.index('metallic=') + 9
-							met = name[i,3]
-							metallic_factor = met.to_f
-						end
-					rescue
+					# String#index, String#[] and #to_f cannot raise here (a slice past
+					# the end gives nil, and nil.to_f is 0.0), so no rescue is needed.
+					if name.include? 'metallic='
+						i = name.index('metallic=') + 9
+						metallic_factor = name[i,3].to_f
 					end
 					
-					begin
-						if name.include? 'roughness='
-							i = name.index('roughness=') + 10
-							rough = name[i,3]
-							roughness_factor = rough.to_f
-						end
-					rescue
+					if name.include? 'roughness='
+						i = name.index('roughness=') + 10
+						roughness_factor = name[i,3].to_f
 					end
 					
 					if name.include? 'doubleSided=true'
@@ -111,12 +105,9 @@ module HOLOPHONIX
 					
 					if name.include? 'emissive='
 						i = name.index('emissive=') + 9
-						begin
-							emissiveR = name[i,3].to_f
-							emissiveG = name[i+4,3].to_f
-							emissiveB = name[i+8,3].to_f
-						rescue
-						end
+						emissiveR = name[i,3].to_f
+						emissiveG = name[i+4,3].to_f
+						emissiveB = name[i+8,3].to_f
 					end
 				end
 				
