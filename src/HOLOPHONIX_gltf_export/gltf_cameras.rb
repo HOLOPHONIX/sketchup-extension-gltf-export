@@ -107,12 +107,14 @@ module HOLOPHONIX
                 return node_id
             end
 
+            # Returns a levelled copy of the scene camera. The scene's own camera
+            # is never modified: exporting must not change the model.
             def align_camera_view(camera)
                 angle=camera.direction.angle_between(Z_AXIS)
                 angle=angle*180/Math::PI-90
                 rotation=Geom::Transformation.rotation(camera.eye,camera.xaxis,(angle.degrees))
                 new_target=camera.target.transform(rotation)
-                return camera.set(camera.eye,new_target,Z_AXIS)
+                return Sketchup::Camera.new(camera.eye,new_target,Z_AXIS,true,camera.fov)
             end
         end
     end

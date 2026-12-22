@@ -64,12 +64,14 @@ Sketchup.require 'extensions'
 # 3.0.0 Dropped texture/image export and the GraphicsMagick dependency (signing readiness)
 # 3.1.0 Export in the HOLOPHONIX/SketchUp Z-up frame (axes kept, inches to metres only); fixes mirrored exports, imports at rotation 0/0/0
 # 		Renamed to "GLB Export for HOLOPHONIX"
+# 3.1.1 Export no longer modifies the scene cameras (works on copies); removed empty rescue blocks in material name parsing
+# 3.1.2 Removed the embedded .gltf menu item: HOLOPHONIX only imports .glb
 
 
 module HOLOPHONIX
 	module GltfExporter
 		# Single source of truth for the extension version.
-		VERSION = '3.1.0'
+		VERSION = '3.1.2'
 
 		unless file_loaded?(__FILE__)
 			# because LanguageHandler.new works at this directory level, create a constant for it here
